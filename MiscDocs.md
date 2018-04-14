@@ -26,3 +26,8 @@ This mapping is done on [todb.py#L73](https://github.com/lasseufpa/5gm-rwi-simul
 
 When saving an episode as a NumPy object, we chose not to erase the index of the receiver when it is not present but instead set its data as `np.nan`. But when reading from the database, the order of the receiver reader operation cannot be used for indexing the NumPy object, because again the number of receivers in each scene of an episode is not guaranteed to be the same. To solve this, we assign each receiver of an episode with an id when reading the first scene, when all the receivers are present [convert5gmv1ForBeamSelectionInPython.py#L55](https://github.com/lasseufpa/5gm-data/blob/8be2e3c55767f88ef08095f5358463e5c3799585/convert5gmv1ForBeamSelectionInPython.py#L55).
 
+The line below creates the map between receiver name and id. It is looping over all the objects in the first scene and since not all objects are receivers it is selecting one the ones which are, and storing its name in a list `rec_name_to_array_idx_map`.
+
+```python
+rec_name_to_array_idx_map = [obj.name for obj in ep.scenes[0].objects if len(obj.receivers) > 0]
+```
