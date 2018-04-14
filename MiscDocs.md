@@ -9,3 +9,5 @@ cars_with_antenna = np.random.choice(traci.vehicle.getIDList(), c.n_antenna_per_
 ```
 
 The set `cars_with_antenna` is maintained throughout the whole episode, although in future scenes from `cars_with_antenna` could not be present.
+
+The set `cars_with_antenna` is stored in the scene folder inside a JSON file so the cars which were supposed to have antennas could be identified [simulation.py#L118](https://github.com/lasseufpa/5gm-rwi-simulation/blob/c96c34d86f6a454a0e810758b05667ed143c41c8/rwisimulation/simulation.py#L118).
