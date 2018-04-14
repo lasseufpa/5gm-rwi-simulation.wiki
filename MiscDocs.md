@@ -21,3 +21,8 @@ The InSite receiver configuration file does not assign a name to a receiver, so 
 As an example, suppose the set `cars_with_antenna` is `['c1', 'c2', 'c3']`, and for the first scene all cars are on the present, so the receivers set will have indexes `[0, 1, 2]`, belonging to `'c1'`, `'c2'` and `'c3'`, respectively. But for a later scene the car `'c2'` is no longer present, so that the receiver set will have indexes `[0, 1]`, but now `0` maps to `'c1'` and `1` no longer maps to `'c2'` but to `'c3'`.
 
 This mapping is done on [todb.py#L73](https://github.com/lasseufpa/5gm-rwi-simulation/blob/c96c34d86f6a454a0e810758b05667ed143c41c8/todb.py#L73) to determine the name of the next receiver index and guarantee consistency in the database.
+
+## Reading from the database
+
+When saving an episode as a NumPy object, we chose not to erase the index of the receiver when it is not present but instead set its data as `np.nan`. But when reading from the database, the order of the receiver reader operation cannot be used for indexing the NumPy object, because again the number of receivers in each scene of an episode is not guaranteed to be the same. To solve this, we assign each receiver of an episode with an id when reading the first scene, when all the receivers are present [convert5gmv1ForBeamSelectionInPython.py#L55](https://github.com/lasseufpa/5gm-data/blob/8be2e3c55767f88ef08095f5358463e5c3799585/convert5gmv1ForBeamSelectionInPython.py#L55).
+
