@@ -20,4 +20,4 @@ The InSite receiver configuration file does not assign a name to a receiver, so 
 
 As an example, suppose the set `cars_with_antenna` is `['c1', 'c2', 'c3']`, and for the first scene all cars are on the present, so the receivers set will have indexes `[0, 1, 2]`, belonging to `'c1'`, `'c2'` and `'c3'`, respectively. But for a later scene the car `'c2'` is no longer present, so that the receiver set will have indexes `[0, 1]`, but now `0` maps to `'c1'` and `1` no longer maps to `'c2'` but to `'c3'`.
 
-This mapping is done on [todb.py#L73](https://github.com/lasseufpa/5gm-rwi-simulation/blob/c96c34d86f6a454a0e810758b05667ed143c41c8/todb.py#L73)
+This mapping is done on [todb.py#L73](https://github.com/lasseufpa/5gm-rwi-simulation/blob/c96c34d86f6a454a0e810758b05667ed143c41c8/todb.py#L73) to determine the name of the next receiver index and guarantee consistency in the database.
