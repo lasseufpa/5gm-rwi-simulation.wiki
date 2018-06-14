@@ -35,3 +35,15 @@ rec_name_to_array_idx_map = [obj.name for obj in ep.scenes[0].objects if len(obj
 Exemplifying, at the end `rec_name_to_array_idx_map` could be `['c2', 'c1', 'c3']`, and if later I want to konw what is the index used for receiver `'c1'` I can call `rec_name_to_array_idx_map.index('c1')` which will return `1`.
 
 This mapping of name to id is used in [convert5gmv1ForBeamSelectionInPython.py#L68](https://github.com/lasseufpa/5gm-data/blob/8be2e3c55767f88ef08095f5358463e5c3799585/convert5gmv1ForBeamSelectionInPython.py#L68) so the index in the output array where the `obj.name` should be stored is identified and eventually stored (in [convert5gmv1ForBeamSelectionInPython.py#L96](https://github.com/lasseufpa/5gm-data/blob/8be2e3c55767f88ef08095f5358463e5c3799585/convert5gmv1ForBeamSelectionInPython.py#L96) or [convert5gmv1ForBeamSelectionInPython.py#L99](https://github.com/lasseufpa/5gm-data/blob/8be2e3c55767f88ef08095f5358463e5c3799585/convert5gmv1ForBeamSelectionInPython.py#L99)).
+
+# SUMO simulation time
+
+The simulation time in SUMO is controlled by three configuration variables `sampling_interval`, `time_of_episode`, `time_between_episodes` and `n_antenna_per_episode`.
+
+On the start of every episode (including the first one), the simulation "skips" `time_between_episodes` ([simulation.py#L74](https://github.com/lasseufpa/5gm-rwi-simulation/blob/c241fdfeb63398f3609cbde549406ac8765f7865/rwisimulation/simulation.py#L74)). But this is not exaclly the time where the episode stats, because we want to garantee that in the start of the episode at least `n_antenna_per_episode` cars are inside the scene. If this requrirement is not satisfied right after `time_between_episodes` has passed, the simulation time in SUMO is incremented until it the number of cars is achieved ([simulation.py#L77](https://github.com/lasseufpa/5gm-rwi-simulation/blob/c241fdfeb63398f3609cbde549406ac8765f7865/rwisimulation/simulation.py#L77)). This is the process to define where an episode will start.
+
+Inside an episode the 
+
+sampling_interval = 0.1 #time interval between scenes (in seconds)
+time_of_episode = int(0.5 / sampling_interval) # in steps (number of scenes per episodes)
+time_between_episodes = int(10 / sampling_interval) # time among episodes, in steps
