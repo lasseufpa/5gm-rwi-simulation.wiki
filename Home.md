@@ -17,6 +17,14 @@ When using the GUI, this directory is created as a subfolder of the project file
 
 Our rwi-simulation code will take this model.study.xml and modify it, generating another XML file to be used as input to InSite. This is done also with other files to generate e.g. the file random-line.object and others (look at your config.py file).
 
+Some of the files that are **inputs**: model.study.xml and model.txrx
+
+Obs: the file seems it is not used:
+`
+base_object_file_name = os.path.join(base_insite_project_path, "model.object")
+`
+
+
 So, in summary, after making a modification using the GUI, you need to get the new XML and make sure it is being used by rwi-simulation to generate the actual XML that is adopted.
 
 Note that a similar copy + modify process applies also to changes in Tx / Rx pairs, etc. Assuming you changed the antennas of a Tx using the GUI. When you save, this change will be written in model.txrx for example (assuming model.setup is the GUI project). You need to provide model.txrx in config.py to properly generate the used files.
